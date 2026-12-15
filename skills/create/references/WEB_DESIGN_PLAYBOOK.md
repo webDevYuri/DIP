@@ -22,9 +22,9 @@ Start with CORE + MAP, finish with CHECK. Only range reads save input tokens. Wi
 - Page/product → BRIEF, ART, TYPE, BUILD, ACCESS, CRITIQUE and relevant sector. Add PAGE for public pages, LOOK for identity, SYSTEM for new styles. Load changed interactions below, including STATE + SIGNAL for remote data or submissions.
 - Sector → TRAVEL (places), TRADE (sales, giving), SERVICE (tasks, finance, health, learning), MEDIA (publishing, creative, social).
 - Local fix → host context + affected topics only. Composition/images → ART. Headers, openings, sequence → PAGE. Fonts → TYPE. Color/tokens/icons → SYSTEM. Visual diagnosis → CRITIQUE.
-- Actions/groups → CONTROL. Inputs → FORM. Navigation/overlays → NAV. Search/tables → FIND. Charts → METRICS.
-- Loading/async/empty → STATE. Toasts/errors/deletion → SIGNAL. Gestures/transitions → MOTION. Storytelling → MOTION + STORY. Reflow/locale/performance → BUILD. Accessibility → ACCESS.
-- Comparison only → BENCH. Evidence audit only → SOURCES.
+- Actions/groups → CONTROL. Inputs → FORM. Navigation/overlays/galleries → NAV. Search/tables → FIND. Pricing comparisons → TRADE + FIND. Charts → METRICS.
+- Loading/async/empty or prototype handoffs → STATE. Toasts/errors/deletion → SIGNAL. Gestures/transitions → MOTION. Storytelling and product walkthroughs → MOTION + STORY. Reflow/locale/performance → BUILD. Accessibility → ACCESS.
+- Benchmark comparisons only → BENCH. Evidence audit only → SOURCES.
 
 Locate ranges with `grep -n '^## ' WEB_DESIGN_PLAYBOOK.md`. Read through the line before the next heading, or substitute IDs in the second command (toast example).
 
@@ -89,6 +89,8 @@ A centered mark can coexist with a separate reservation control [O3]. Restaurant
 - Local services [O21] → task and coverage first, compare rates, skills and availability, confirm scope before scheduling. Prefer work photos to generic trust seals.
 - Nonprofit [O19 B10] → pair documented need and use of funds with dignified imagery and explicit amount and frequency. Keep recurring consent unmistakable.
 
+**Plan choice.** Base the overview, comparison and estimate on the same verified terms. Preserve inputs and filters across views. For long tables offer “Differences only” and a way back to all rows. Show the billing period, included quantity and how extra charges are calculated. Test just below, at and above tier limits. State the basis of a recommendation (seat count, feature needs or both). Carry the chosen plan into signup and check that terms agree.
+
 ## SERVICE — Work, money and care
 
 For repeated or sensitive tasks keep navigation stable, reserve color for meaning and motion for immediate feedback.
@@ -124,11 +126,11 @@ For repeated or sensitive tasks keep navigation stable, reserve color for meanin
 
 **Inside components.** Align repeated identity, value and action slots. Start with a local spacing token or fraction of body leading. Keep label/value gaps tighter than peer gaps and task breaks wider. Align text baselines. Check visible icon edges before moving the row. Test a wrapped title and missing metadata [N K6].
 
-**Direct images.** Give permitted assets a job (scale, place, human consequence). Keep light or viewpoint consistent, vary distance from context to detail. Protect subjects across crops. Prefer diagrams for hidden structure, actual output or type over filler [X P R V7 V13].
+**Direct images.** Give permitted assets a job (scale, place, human consequence). Keep light or viewpoint consistent, vary distance from context to detail. Protect subjects across crops. Prefer diagrams for hidden structure, actual output or type over filler [X P R V7 V13]. Make roles recognizable through tools, surroundings and actions. Keep illustrative people and sample outcomes visibly distinct from attributed customer evidence.
 
 ## PAGE — Opening to closure
 
-Skip a hero if title plus tool, product or article already orients visitors [K7 Y13]. Aim to show purpose and a next step in the first view without squeezing text or hiding terms. Signal continuation with content or a specific link. Avoid false endings from fixed viewport heights [K9].
+Skip a hero if title plus tool, product or article already orients visitors [K7 Y13]. Aim to show purpose and a next step in the first view before interaction, without squeezing text or hiding terms. Signal continuation with content or a specific link. Avoid false endings from fixed viewport heights [K9].
 
 | Need | Lead with |
 |---|---|
@@ -138,9 +140,9 @@ Skip a hero if title plus tool, product or article already orients visitors [K7 
 | Choose by sight | Image-led. Show the distinguishing view beside identity, price or availability. Use immersion only when the scene itself informs choice [L4 L14] |
 | Explore competing stories | Editorial. Lead story with byline or context, quieter routes beside it. No competing promotional headline [Z6] |
 
-**Header.** Integrate by sharing background and alignment. Use transparency only if links, focus and mark stay legible over every frame and crop. Otherwise use a solid band [L1 V15]. Keep the key route when collapsing. Pin only frequent actions worth the height. Ensure focused controls and anchor targets remain visible [K10 Q4].
+**Header.** Integrate by sharing background and alignment. Use transparency only if links, focus and mark stay legible over every frame and crop. Otherwise use a solid band [L1 V15]. Keep the key route when collapsing. Pin only frequent actions worth the height. Ensure focused controls and anchor targets remain visible [K10 Q4]. To reduce jitter, try requiring more scroll travel to hide the header than to reveal it. Keep it visible while a menu is open or focus is inside.
 
-**Sequence.** Give each section one unanswered question. Resolve prerequisites before objections. Group interchangeable peers. A first-time buyer may need output → method → limits → trial. A returning buyer may need availability → terms → book. Keep the primary action beside sufficient evidence, offer a quieter path for uncertainty. Repeat only after new reasons to decide [K3].
+**Sequence.** Give each section one unanswered question. Resolve prerequisites before objections. Group interchangeable peers. A first-time buyer may need output → method → limits → trial. A returning buyer may need availability → terms → book. Keep the primary action beside sufficient evidence, offer a quieter path for uncertainty. Repeat only after new reasons to decide [K3]. Name the immediate destination (“Compare plans” before selection, “Start trial” when ready to enroll).
 
 Repeat geometry for like content. When the question changes, vary scale, density or medium while retaining an edge, color or subject. Avoid arbitrary alternation. End with the next useful action. Group support, contact, unresolved routes and required links in the footer. Keep transaction footers compact [G17 Y12].
 
@@ -182,15 +184,19 @@ Map raw values → semantic roles → component states (blue-700 → action → 
 
 Ask only necessary questions in dependency order. Use a single column, persistent labels, fieldsets and legends, optionality, format hints, correct input mode and autocomplete. Allow paste, password managers and accessible authentication alternatives. Reuse earlier answers within a process unless invalid, essential to repeat or security-sensitive [F13 F16 Q16].
 
-Group familiar fields. Split complex decisions into logical steps with current step, truthful progress, back and editable review. Preserve safe answers. Avoid one page per trivial field [N8 B21 C10 D22]. Validate complete values on blur or submit, then clear errors as corrected. Identify field, problem and repair (“Enter a date after 6 May”). Associate hints and errors programmatically, mark invalid, focus a linked summary for multiple errors or the single invalid field [S5 F14]. Keep server failures separate.
+Group familiar fields. Split complex decisions into logical steps with current step, truthful progress, back and editable review. Avoid one page per trivial field [N8 B21 C10 D22]. Validate the active step before advancing and the full submission at completion. Focus the new step heading, scrolling only if needed. Preserve safe answers on Back. Clear sensitive fields when switching sign-in contexts.
+
+Validate complete values on blur or submit, then clear errors as corrected. Identify field, problem and repair (“Enter a date after 6 May”). Associate hints and errors programmatically, mark invalid, focus a linked summary for multiple errors or the single invalid field [S5 F14]. Keep server failures separate.
 
 ## NAV — Preserve place
 
 - Header for global destinations, sidebar for frequent cross-section work, breadcrumbs for deep ancestry. Mark current page. On client-side navigation update title and orient focus to new content. When links stop fitting, keep key action and use labeled menu disclosure with expanded state, ordinary links and Escape to close and restore focus. Avoid application menu roles for site links [C15 D24].
-- Tabs switch peer views. Arrow between tabs, activate manually with Enter/Space if loading incurs latency. For comparison show both. Accordion or native details for independently optional sections. Keep required content open [C5 C6 C13].
+- In a feature menu, pair unfamiliar names with a benefit or product preview. Match previews on hover and focus. Allow pointer travel into the panel. Give linked previews the same destination as their row. Let tall menus scroll within the available height.
+- Tabs switch peer views. Arrow between tabs, activate manually with Enter/Space if loading incurs latency. For comparison show both. Accordion or native details for independently optional sections. Keep required content open [C5 C6 C13]. Show short answers together for scanning. Disclose longer help procedures by task.
+- For shareable views, restore selection from the URL on direct entry and history navigation. Drive the active label, imagery, details and destination from that selection. When switching views in place, keep focus on the activating control.
 - Tooltip only for short supplementary descriptions on focus and hover. Make dismissible, hoverable and persistent while needed. Put actionable content in a labeled popover with keyboard dismissal. Command menus need arrow navigation, activation and Escape [N11 D15 Q5].
 - Inline drawer for editing alongside context. Overlay drawer or bottom sheet on narrow screens if needed. Modal only for a blocking decision. Prefer named native dialog with showModal, inert background, sensible initial focus, contained Tab cycle, visible close, Escape and return to invoker or logical successor. Use a page for extended tasks [C16 A D13].
-- Timeline for dated events, stepper for ordered tasks. Prefer visible choices to a carousel. If sequential media warrants one, expose position and previous/next controls. Default paused, stop rotation on focus or hover, require explicit restart [C14].
+- Timeline for dated events, stepper for ordered tasks. Prefer visible choices to a carousel. If sequential media warrants one, expose position and previous/next controls. Default paused, stop rotation on focus or hover, require explicit restart [C14]. Loop only where order is optional. Limit visible items to preserve legibility. Bring focused items into view. Keep captions and actions clear throughout a drag. Preserve vertical scrolling through horizontal galleries.
 
 ## FIND — Locate and compare
 
@@ -222,6 +228,8 @@ For reads, abort superseded requests where possible. Guard success, error and cl
 
 Optimistically apply only cheap reversible changes. Mark pending, track each patch and version. On rejection remove that patch without clobbering later edits, refetch and explain. Serialize conflicting edits if ordering cannot be reconciled [S7].
 
+**Prototype boundaries.** Label simulated forms before entry and request fictional details. Report the actual result (“Draft ready” for a local draft). Flag live actions inside previews before activation. For provider-hosted booking, offer a direct link if the embed fails and rely on the provider for availability and confirmation.
+
 ## SIGNAL — Match reach and urgency
 
 Choose by reach, persistence and action [S3 S4 S6 S13].
@@ -240,12 +248,14 @@ Omit motion without a task or story benefit. Timing ranges adapt system examples
 | Trigger and job | Starting treatment | Omit or adapt |
 |---|---|---|
 | Hover, press, selection, toggle | Immediate focus and press. Color or small indicator shift, 70–150 ms ease-out | Instant for repeated work. Avoid target movement |
-| Open, close, disclose | Fade with 4–8 CSS px travel from trigger, 150–240 ms ease-out. Shorter ease-in exit | Remove closed controls from interaction immediately. Avoid animating long text height |
+| Open, close, disclose | Fade with 4–8 CSS px travel from trigger, 150–240 ms ease-out. Shorter ease-in exit | At close, restore focus if inside and immediately make the panel inert. Avoid animating long text height |
 | Reorder, panel or shared detail | Move surviving items from prior to final bounds with transforms, 200–400 ms ease-in-out. Preserve identity and reverse direction on return | Skip for unrelated routes, rapid filtering or unstable matches. Feature-detect View Transitions [M5] |
 | Direct manipulation | Track pointer without easing. On release settle to destination, optionally damped spring with little overshoot | Avoid bounce for precise or consequential work |
 | Story or reveal | Optional short stagger within one transition budget. Tie scroll progress to an explanatory illustration [M7] | No scroll capture, hidden initial content, delayed controls or repeated list cascades |
 
-Use CSS transitions for local changes. Reverse or retarget from current presentation on interruption. Cancel old callbacks, latest intent wins [M11]. Prefer opacity and transform. Profile layout, paint and dropped frames [M4]. Under `prefers-reduced-motion: reduce` in CSS and script, drop travel, zoom, springs, parallax, auto-reveals and shimmer. Retain state cues [M6]. Supply tap and keyboard alternatives to drag, swipe and pinch (move buttons, previous/next, zoom). Keep native scrolling and zoom. Activate on release with cancellation [M8 Q1 Q2].
+Use CSS transitions for local changes. Reverse or retarget from current presentation on interruption. Cancel old callbacks, latest intent wins [M11]. Prefer opacity and transform. Profile layout, paint and dropped frames [M4]. If swapping short panels causes a jump, transition from the currently rendered height to the incoming panel’s natural height, then release the constraint. Across related routes, hold the shared layout steady and transition only changed content. Keep the previous decorative image until its replacement is ready.
+
+Under `prefers-reduced-motion: reduce` in CSS and script, drop travel, zoom, springs, parallax, auto-reveals and shimmer. Retain state cues [M6]. Supply tap and keyboard alternatives to drag, swipe and pinch (move buttons, previous/next, zoom). Keep native scrolling and zoom. Activate on release with cancellation [M8 Q1 Q2].
 
 ## STORY — Choreograph a public sequence
 
@@ -253,7 +263,8 @@ Use with MOTION for transformation, continuity or atmosphere. Skip for repeat wo
 
 - **One timeline.** Sketch start and finish per element [J11]. Keep header, copy and action usable immediately. Try a 320 ms ease-out for the image, starting a 200 ms accent at 60 ms. Overlap related beats. Stagger only to convey order. Shorten offsets or move together if the last item lags.
 - **Type and masks.** Move a whole short phrase a fraction of a line within generous bounds. Preserve semantic text and natural reflow. For a coordinated image reveal animate `clip-path` between inset shapes on reserved media along the same axis. Never clip controls or hide indispensable proof. Check accents, crop and paint cost [M23].
-- **Scroll story.** Map each section to one change in a supporting figure. Establish the scene, isolate a detail, then show its consequence. Keep native scrolling. Use a scroll timeline on a sticky figure within its section while it fits, else inline stills [Y8 M20]. Optional parallax moves background detail slightly slower than the subject. Remove if text drifts, edges show or tracking becomes difficult.
+- **Product walkthrough.** Show how one choice affects later steps in the same example. In an order demo, the delivery date changes the schedule and the selected price appears on the invoice. Distinguish simulated gestures from working controls. Let users advance, revisit and replay ordered steps without wrapping at the ends. Derive copy, progress and product state from the current step. Show each result directly under reduced motion.
+- **Scroll story.** Map each section to one change in a supporting figure. Establish the scene, isolate a detail, then show its consequence. Keep native scrolling. Use a scroll timeline on a sticky figure within its section while it fits, else inline stills [Y8 M20]. If every step matters, offer direct controls. Preserve the current step when switching layouts and remove extra scroll travel in manual mode. Optional parallax moves background detail slightly slower than the subject. Remove if text drifts, edges show or tracking becomes difficult.
 - **Continuity.** Keep header steady. Share a unique `view-transition-name` between thumbnail and detail. Move matching content only. Let neighbors settle together. Skip on rapid Back, browser-provided transitions or changed identity [M22 M31].
 
 Feature-detect enhancements. Cancel on new intent. Reduced motion, missing APIs or failed assets must leave the complete message and action immediately accessible [M32].
@@ -272,16 +283,20 @@ Use applicable WCAG 2.2 A/AA criteria [W]. These checks are a subset.
 
 Start with logical narrow DOM order. Grow until another column earns its space. Break at content failure. Use Grid for shared tracks, Flex for wrapping groups, container queries for reusable regions. Allow shrink via `min-inline-size:0` and `minmax(0,1fr)`. Wrap long identifiers. Bound fluid headings with relative units and test zoom [F4 F5 Q14].
 
+Budget height as well as width for headers, heroes and product previews. Let content outgrow a viewport minimum. Fit previews to their actual frame by removing secondary detail before shrinking key text or targets.
+
 Set lang and dir. Use logical properties and bdi for mixed-direction strings. Format units, dates, plurals and currency by locale. Test long translations, RTL, font substitution and missing assets [F6 F7 Q15].
 
 Reserve image dimensions, use srcset/sizes for resolution and picture for alternate crops. Avoid lazy loading the likely largest initial element. Defer secondary media and yield between costly tasks [P F2 F3 F11]. Field targets at the 75th percentile separately for mobile and desktop [F1] are LCP ≤2.5 s, INP ≤200 ms and CLS ≤0.1. Use lab runs for diagnosis only.
+
+For optional motion clips, lead with a still, load near the viewport and pause offscreen or in hidden tabs. Keep the still when playback fails, data saving is requested or motion is reduced.
 
 ## CHECK — Prove and refine
 
 Component/state → host and transitions. Section → add neighbor rhythm and wrapping. Page → full path and responsive composition. Product → sample each distinct template, role and theme, follow handoffs and return paths. Use authorized test data. Simulate faults only in tests.
 
-1. Inspect available renders and screenshots at matched content, fonts and sizes [A6]. Check focal order, next action, tone, type, crop, alignment, density, icons and consistency. Use CRITIQUE for visual weaknesses. Test narrow, intermediate, wide and around breakpoints with zoom, long labels, blank and extreme values.
-2. Exercise relevant paths with keyboard, pointer and touch. Test hover, press, focus return, overlays, validation, disabled and selected states, Back, empty results, slow, failed, partial and repeated requests, offline, recovery, success, announcements, interrupted and reduced motion. Check persisted outcome, console and network. Apply ACCESS where affected. Check forced colors. With a screen reader, navigate headings, operate by name and listen for errors and duplicate announcements [F9 A7 A8].
+1. Inspect available renders and screenshots at matched content, fonts and sizes [A6]. Check focal order, next action, tone, type, crop, alignment, density, icons and consistency. Use CRITIQUE for visual weaknesses. Test narrow, intermediate, wide and around breakpoints with zoom, long labels, blank and extreme values. Include a short laptop viewport at default zoom and mobile forms with the keyboard open.
+2. Exercise relevant paths with keyboard, pointer and touch. Test hover, press, focus return, overlays, validation, disabled and selected states, direct links, Back, empty results, slow, failed, partial and repeated requests, offline, recovery, success, announcements and reduced motion. Interrupt and reverse transitions. Rotate during a step. Inspect sticky sequences live for entry and exit in both directions. Full-page captures can include the entire scroll distance. Check persisted outcome, console and network. Apply ACCESS where affected. Check forced colors. With a screen reader, navigate headings, operate by name and listen for errors and duplicate announcements [F9 A7 A8].
 3. Without vision, inspect DOM and accessibility tree, tab sequence and computed type, spacing, focus, contrast and dimensions. Compare scrollWidth to clientWidth. Use getBoundingClientRect for clipping, targets, alignment and overlap. Check intentional scrolling and hit testing [F12]. For flat colors calculate (lighter relative luminance + .05)/(darker + .05). Use a local contrast checker where possible. Never claim visual verification without seeing the render. Without a browser use static and behavior tests, flag rendering unverified.
 4. Record defect → user consequence → smallest fix → replay. In order, resolve (1) broken functions, access, safety or truth, (2) task friction and obscured priorities, (3) context or brand mismatch, (4) visible inconsistency. Leave (5) taste alone once coherent. Never average away blockers. Report unresolved material issues as incomplete [A12 N3].
 
