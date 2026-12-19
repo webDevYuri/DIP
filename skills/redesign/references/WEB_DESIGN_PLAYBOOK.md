@@ -2,7 +2,7 @@
 
 ## CORE — Read first
 
-Invoke with “Apply WEB_DESIGN_PLAYBOOK.md to [task and scope]. Read CORE and MAP first, then only relevant sections. Implement and verify unless I ask for advice only.”
+Implement and verify the requested change unless the task is advice or review only.
 
 CORE, “must” and applicable standards are binding. Design choices are defaults. “May” indicates options. Bracketed IDs trace evidence in SOURCES. Works offline.
 
@@ -10,7 +10,7 @@ CORE, “must” and applicable standards are binding. Design choices are defaul
 2. **Discover before choosing.** Inspect the target, current render if available and nearest working analogue. Follow only relevant docs, routes, layouts, styles, tokens, fonts, assets, dependencies and tests. Trace roles, permissions, API or schema when behavior depends on them.
 3. **Before design**, infer product, industry, position, audience, fluency, frequency, stakes, page purpose, user and business goals, ranked facts and actions, brand, assets, constraints, states, access and mobile needs. Separate evidence from assumptions. Inherit context for small changes. Derive new identities from the concept. Preserve existing identity unless redesign is authorized.
 4. **Act independently.** Choose one direction, layout, type, imagery, components, copy, states, motion and responsive behavior. Break ties by task fit, then reversibility. Fill gaps with reversible local defaults, labeled examples or asset-independent layouts. Never invent capabilities, prices, endorsements, statistics, credentials or business rules. Ask only for indispensable missing decisions, substantial irreversible consequences, unresolved blockers or required permission. Never pause for aesthetic choices or routine approvals.
-5. **Stay in bounds.** Change the target and strictly necessary support only. Preserve business logic, data contracts, authentication and authorization. Prefer native features and existing dependencies. No unrelated refactors, destructive actions, installations, paid services, external disclosure or deployment without authorization. Research again only for material gaps unresolved locally.
+5. **Stay in bounds.** Choose the simplest change that meets the brief. Edit only the target and essential support. Preserve business logic, data contracts, authentication and authorization. Prefer native features and existing dependencies. Keep presentation changes local. No unrelated refactors, destructive actions, installations, paid services, external disclosure or deployment without authorization. Research only material gaps unresolved locally.
 6. **Build through completion.** Require semantic controls, names, keyboard operation, visible unobscured focus, readable contrast, reflow and accessible feedback. Target WCAG 2.2 AA unless stronger rules apply [W]. Drive UI from actual state, including failures. Implement, render, exercise, diagnose, repair and retest using CHECK. Compilation proves no visual claim. Stop when material issues are resolved and gains become marginal. Briefly report outcome, checks, assumptions and gaps.
 
 **Owner preference.** Prefer distinctive composition, readable type, intentional space, fine detail and interruptible motion. Restraint must preserve personality and useful information.
@@ -22,16 +22,11 @@ Start with CORE + MAP, finish with CHECK. Only range reads save input tokens. Wi
 - Page/product → BRIEF, ART, TYPE, BUILD, ACCESS, CRITIQUE and relevant sector. Add PAGE for public pages, LOOK for identity, SYSTEM for new styles. Load changed interactions below, including STATE + SIGNAL for remote data or submissions.
 - Sector → TRAVEL (places), TRADE (sales, giving), SERVICE (tasks, finance, health, learning), MEDIA (publishing, creative, social).
 - Local fix → host context + affected topics only. Composition/images → ART. Headers, openings, sequence → PAGE. Fonts → TYPE. Color/tokens/icons → SYSTEM. Visual diagnosis → CRITIQUE.
-- Actions/groups → CONTROL. Inputs → FORM. Navigation/overlays/galleries → NAV. Search/tables → FIND. Pricing comparisons → TRADE + FIND. Charts → METRICS.
-- Loading/async/empty or prototype handoffs → STATE. Toasts/errors/deletion → SIGNAL. Gestures/transitions → MOTION. Storytelling and product walkthroughs → MOTION + STORY. Reflow/locale/performance → BUILD. Accessibility → ACCESS.
+- Actions/groups → CONTROL. Inputs → FORM. Navigation/overlays/galleries → NAV. Collections, search and tables → FIND. Pricing comparisons → TRADE + FIND. Charts → METRICS.
+- Shared state, loading, async, empty states or prototype handoffs → STATE. Toasts/errors/deletion → SIGNAL. Gestures/transitions → MOTION. Storytelling and product walkthroughs → MOTION + STORY. Component boundaries, reflow, locale or performance → BUILD. Accessibility → ACCESS.
 - Benchmark comparisons only → BENCH. Evidence audit only → SOURCES.
 
-Locate ranges with `grep -n '^## ' WEB_DESIGN_PLAYBOOK.md`. Read through the line before the next heading, or substitute IDs in the second command (toast example).
-
-```sh
-awk '/^## /{show=($2 ~ /^(CORE|MAP)$/)} show' WEB_DESIGN_PLAYBOOK.md
-awk -v ids="SIGNAL CHECK" '/^## /{show=index(" " ids " "," " $2 " ")} show' WEB_DESIGN_PLAYBOOK.md
-```
+Read each chosen section up to the next level-two heading.
 
 ## BRIEF — Choose direction
 
@@ -200,6 +195,8 @@ Validate complete values on blur or submit, then clear errors as corrected. Iden
 
 ## FIND — Locate and compare
 
+When changing collection behavior, identify what repeats on each input or render. A direct scan suits a small bounded list. For repeated lookups, consider a set or map built once per data change. Account for memory, key equality, duplicates and order. For frequent filtering, compare scan time, rendering cost and request frequency at realistic sizes. Memoize only with a clear benefit and invalidation rule. Use remote filtering only when the authorized data contract supports it.
+
 - Search for known terms, facets to narrow, categories to explore. Preserve editable query, result count and active filters even when controls collapse [D20 B23]. Include distinctive attributes in results. Show relevant facets, allow alternatives within a facet where meaningful, remove individually or reset all.
 - Offer a short combobox list for likely completions. Distinguish categories. Arrows highlight, Enter selects, Escape closes. Allow direct submission. Ignore obsolete responses [B20 C12].
 - List for independent summaries. Table for repeated attributes. Use caption, scoped headers, aligned units and numeric columns, header sort buttons and aria-sort on the sorted header. Show selection count, batch scope and failures. Compare products on identical rows [C7 Q7 N5].
@@ -212,6 +209,8 @@ State the question and what action follows. Lead with exception or trend, then c
 Use zero-based bars for category magnitude, lines for ordered time, scatter for association, table for exact lookup [C9 D17]. Label series directly, supplement color with shape or pattern. Provide a takeaway and accessible values. Make interactive details available by keyboard and touch. Avoid dual axes or truncation that change the apparent conclusion.
 
 ## STATE — Render the truth
+
+Give each fact one owner. Keep interaction state local until other consumers need it. Derive filtered rows, counts and flags from authoritative data and current inputs. Keep drafts distinct from committed values. Define when subscriptions, timers and pending requests end.
 
 Per resource derive display from request ID, confirmed data, freshness, pending edits and error. Never infer empty from missing or success from time.
 
@@ -281,7 +280,9 @@ Use applicable WCAG 2.2 A/AA criteria [W]. These checks are a subset.
 
 ## BUILD — Adapt to content
 
-Start with logical narrow DOM order. Grow until another column earns its space. Break at content failure. Use Grid for shared tracks, Flex for wrapping groups, container queries for reusable regions. Allow shrink via `min-inline-size:0` and `minmax(0,1fr)`. Wrap long identifiers. Bound fluid headings with relative units and test zoom [F4 F5 Q14].
+**Component decisions.** Trace the primary action and keep behavior that changes together in one place. Compose existing controls when their semantics, focus and event behavior fit. Extract a component for a distinct responsibility, lifecycle or shared rule. Keep simple variations local. For a costly decision, compare the direct approach with the strongest alternative on behavior, accessibility, rendering cost and upkeep. Prefer named steps and explicit branches over clever one-liners that hide ordering, early returns or effects.
+
+Start with logical narrow DOM order. Grow until another column earns its space. Break at content failure. Use Grid for shared tracks, Flex for wrapping groups, container queries for reusable regions. Let content and grid tracks shrink without clipping controls. Wrap long identifiers. Bound fluid headings with relative units and test zoom [F4 F5 Q14].
 
 Budget height as well as width for headers, heroes and product previews. Let content outgrow a viewport minimum. Fit previews to their actual frame by removing secondary detail before shrinking key text or targets.
 
@@ -294,6 +295,8 @@ For optional motion clips, lead with a still, load near the viewport and pause o
 ## CHECK — Prove and refine
 
 Component/state → host and transitions. Section → add neighbor rhythm and wrapping. Page → full path and responsive composition. Product → sample each distinct template, role and theme, follow handoffs and return paths. Use authorized test data. Simulate faults only in tests.
+
+When logic changes, compare outcomes, order, focus, errors and side effects with the original behavior or agreed contract. Check the most credible failure. Verify performance claims at representative sizes. Remove unnecessary state or indirection introduced by the change.
 
 1. Inspect available renders and screenshots at matched content, fonts and sizes [A6]. Check focal order, next action, tone, type, crop, alignment, density, icons and consistency. Use CRITIQUE for visual weaknesses. Test narrow, intermediate, wide and around breakpoints with zoom, long labels, blank and extreme values. Include a short laptop viewport at default zoom and mobile forms with the keyboard open.
 2. Exercise relevant paths with keyboard, pointer and touch. Test hover, press, focus return, overlays, validation, disabled and selected states, direct links, Back, empty results, slow, failed, partial and repeated requests, offline, recovery, success, announcements and reduced motion. Interrupt and reverse transitions. Rotate during a step. Inspect sticky sequences live for entry and exit in both directions. Full-page captures can include the entire scroll distance. Check persisted outcome, console and network. Apply ACCESS where affected. Check forced colors. With a screen reader, navigate headings, operate by name and listen for errors and duplicate announcements [F9 A7 A8].

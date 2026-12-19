@@ -11,11 +11,11 @@ Use `create` only if the developer invokes it or the task matches and the applic
 
 ## Load the design playbook
 
-Open [WEB_DESIGN_PLAYBOOK.md](references/WEB_DESIGN_PLAYBOOK.md) from the directory containing this `SKILL.md`. Read `CORE` and `MAP` first. Locate `## ` headings with native file search, `rg -n`, or PowerShell `Select-String`. Read from each selected heading through the line before the next peer heading. Use `MAP` to select guidance for the deliverable, sector, and interactions. Apply `CHECK` before completion. Reserve `BENCH` for comparison and `SOURCES` for a targeted evidence question.
+Read `CORE` and `MAP` in the bundled [design playbook](references/WEB_DESIGN_PLAYBOOK.md) first. Select the surface, sector and interactions in `MAP`. Include `BUILD` for component decisions, `STATE` for shared or remote state and `FIND` for collections. Finish with `CHECK`. Reserve `BENCH` for comparisons and `SOURCES` for specific evidence questions.
 
 ## Workflow
 
-1. Inspect the product, audience, requested outcome, and nearest existing implementation. Identify the primary user action, surrounding UI conventions, technical constraints, and relevant states.
-2. Choose a direction grounded in the product and its audience. For a new standalone experience, derive its identity from the brief. For a new surface in an existing product, make it coherent with its host. Resolve routine design choices independently and ask only when a missing requirement, permission, or consequential ambiguity blocks progress.
-3. Design and implement the requested surface through its normal entry point. Use the selected guidance for composition, content, responsive behavior, accessibility, and applicable interaction states. Respect existing data contracts and limit supporting changes to the requested scope.
-4. Render the result, inspect it at relevant viewport sizes, and exercise its primary interactions and states using `CHECK`. Critique visible weaknesses, make targeted corrections, and retest. Report the outcome, checks actually performed, and any remaining verification gaps.
+1. Inspect the brief, audience, primary action, nearest implementation, constraints and relevant states. Derive a standalone identity from the brief or fit the host product.
+2. Trace the action from input to outcome. Choose the simplest composition that preserves behavior, accessibility and data contracts. Identify who owns each changing value. Consider what repeats as data grows.
+3. Build through the normal entry point. Apply the selected guidance to layout, content, responsive behavior and interaction states. Limit supporting edits to the requested surface.
+4. Render at relevant sizes, exercise primary interactions and failure states, and apply `CHECK`. Correct visible weaknesses and retest. Report the outcome, checks run and verification gaps.

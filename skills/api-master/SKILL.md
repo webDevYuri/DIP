@@ -9,9 +9,9 @@ metadata:
 
 Use `api-master` only if the developer invokes it or the task matches and the applicable DIP block unambiguously sets `automatic_skill_selection` to true. Honor task limits and client permissions.
 
-1. Establish the requested behavior, existing architecture, and public contracts. Trace the relevant entry points, callers, authorization, and data flow.
-2. Read the complete [backend preferences](references/BP.md) from the directory containing this `SKILL.md` before choosing or implementing the change. Apply them alongside explicit requirements and established project conventions.
-3. Choose the simplest implementation that satisfies the request. Reuse existing abstractions and framework facilities where they fit. Resolve routine decisions independently and ask only when a missing requirement, permission, or consequential ambiguity blocks progress.
-4. Implement through the normal entry points. Preserve supported behavior and data contracts unless the requested change requires otherwise. Keep refactoring and supporting edits scoped to the affected behavior.
-5. Use the project's test tools in an authorized test environment. Cover relevant success, failure, validation, authorization, and security behavior as well as any changed data or retry semantics. Check relevant existing callers for regressions.
-6. Review the diff and end-to-end behavior against the requirements and backend preferences. Report the behavior delivered, checks actually performed, and verification gaps.
+1. Trace a caller through authorization, business rules, data access and side effects. Establish outputs, failures, invariants and expected load. For new work, start from the requested use case.
+2. Read the full [backend preferences](references/BP.md) before choosing an implementation. Respect explicit requirements and project conventions.
+3. Start with the simplest change where the rule is enforced. Check existing code and native features. For consequential choices, compare it with the strongest realistic alternative on guarantees, time, memory, I/O, failure modes and maintenance cost. Ask only about blocking requirements, permissions or ambiguities.
+4. Implement through normal entry points. Preserve supported contracts unless explicitly changed. Add layers only for concrete risks or variation. Check repeated work and concurrent effects where relevant.
+5. Use project tests in an authorized environment. Verify success, likely failures, validation, access controls and affected callers. Exercise changed data, security and retry semantics.
+6. Review the diff and end-to-end behavior against requirements and preferences. Remove unnecessary indirection introduced here. Report delivered behavior, material tradeoffs, checks run and verification gaps.

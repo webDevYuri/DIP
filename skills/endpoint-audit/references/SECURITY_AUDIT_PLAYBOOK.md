@@ -20,8 +20,6 @@ Default to passive static inspection. Before running any other tool, establish i
 
 ## MAP
 
-Invocation: `Use SECURITY_AUDIT_PLAYBOOK.md to perform a read-only security audit of POST /api/reservations. Return the report; do not modify anything.`
-
 Always read CORE, MAP, TRACE, THREAT, M02, VERIFY, IMPACT, REPORT, CHECK. Resolve the endpoint and stack; load only relevant M01–M09 and matching F subsections. Load M05 for meaningful state changes/quotas. Revisit selection when new boundaries emerge. Keep module | path/invariant | assessed/not applicable/unverified | evidence/reason. Never skip mandatory tracing, authorization or coverage for token savings. BENCH is for evaluation; SOURCES is on-demand. No external skill required. If selective reads are unavailable, read the whole file.
 
 | Behavior | Additional modules |
@@ -34,7 +32,7 @@ Always read CORE, MAP, TRACE, THREAT, M02, VERIFY, IMPACT, REPORT, CHECK. Resolv
 | Deployment, dependency, privileged configuration | M08, applicable F |
 | Model, retrieval, generated output, tools | M09, other relevant modules |
 
-Locate headings with native search/read (pattern `^## `), read until next heading. Unix: `grep -n '^## ' SECURITY_AUDIT_PLAYBOOK.md`; `sed -n 'START,ENDp' SECURITY_AUDIT_PLAYBOOK.md` (replace bounds). PowerShell: `Select-String -Path SECURITY_AUDIT_PLAYBOOK.md -Pattern '^## '`; `Get-Content SECURITY_AUDIT_PLAYBOOK.md | Select-Object -Skip ($start-1) -First ($end-$start+1)`. Use `###` for F subsections. Read focused files/ranges, not whole lockfiles or secret-bearing configs.
+Locate headings with native search. Read each selected level-two section up to the next peer heading. Use level-three headings within F. Read focused files and ranges. Avoid whole lockfiles and secret-bearing configurations.
 
 ## TRACE — Reconstruct actual execution
 
