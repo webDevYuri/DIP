@@ -2,16 +2,19 @@
 
 <p align="center">
   <strong>Seven skills for coding agents</strong><br>
-  Design interfaces, build APIs, review endpoints, and coordinate work across a codebase.
+  Build interfaces and APIs, review endpoints and coordinate changes across a codebase.
 </p>
 
 <p align="center">
   <a href="https://skill-by.vercel.app/">Website</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#choose-a-skill">Skills</a> ·
-  <a href="#project-preferences">Project preferences</a> ·
+  <a href="#engineering-decisions">Engineering</a> ·
+  <a href="#project-preferences">Preferences</a> ·
   <a href="#supported-clients">Clients</a>
 </p>
+
+DIP helps a coding agent choose the simplest change that meets the contract. The guidance works across languages. Each skill installs independently with its own guidance.
 
 ## Quick start
 
@@ -33,7 +36,7 @@ $polish Improve spacing and keyboard focus in the login form. Keep the current l
 $setup
 ```
 
-Then describe a task in your own words.
+With specialist selection enabled, describe the task in your own words.
 
 > Add registration and login. Reuse our session system, show validation errors, and verify the flow through to the account page.
 
@@ -66,7 +69,7 @@ npx skills add ./skills/setup --global --agent codex --copy
 
 ## Choose a skill
 
-Each skill installs independently. Pick one design skill according to how much of the interface should change.
+Pick one UI skill per surface. Combine it with a backend skill when the task covers both. For advice or review, the agent inspects and recommends without editing.
 
 | Skill | When to use it | Example request |
 | --- | --- | --- |
@@ -75,11 +78,30 @@ Each skill installs independently. Pick one design skill according to how much o
 | [`polish`](skills/polish/SKILL.md) | Refine details within the current design. | Fix the date picker’s spacing and focus states. |
 | [`api-master`](skills/api-master/SKILL.md) | Implement or refactor backend behavior. | Paginate `GET /bookings` and test existing callers. |
 | [`endpoint-audit`](skills/endpoint-audit/SKILL.md) | Review one authorized endpoint and its execution flow. | Review `POST /bookings` and cite the evidence. |
-| [`orchestrate`](skills/orchestrate/SKILL.md) | Coordinate substantial work with independent parts. | Build the checkout UI and API against a shared contract. |
+| [`orchestrate`](skills/orchestrate/SKILL.md) | Coordinate substantial work with shared contracts or independent parts. | Build the checkout UI and API against a shared contract. |
 | [`setup`](skills/setup/SKILL.md) | Manage project preferences by explicit request. | Show this project’s DIP settings. |
 
 > [!NOTE]
-> **Endpoint audits are read-only.** The agent inspects authorized source and existing evidence, reports gaps, and recommends fixes. It performs no live probes or edits. Ordinary backend work does not trigger an audit.
+> **Endpoint audits are read-only.** Request a review of a named, authorized endpoint. The agent uses source and existing evidence, runs no application code or tests, and returns a seven-part report in chat. Fixes require a separate implementation task. Ordinary backend work never starts an audit.
+
+## Engineering decisions
+
+DIP uses the project's conventions, native features and existing code first. Prefer readable names, explicit branches and visible side effects over a clever one-liner. Add complexity when it protects a concrete requirement. Preserve security, data integrity, accessibility, compatibility and performance.
+
+| Decision | What the agent checks |
+| --- | --- |
+| OOP and SOLID | Find one owner for each rule or state transition. Keep related behavior together. Use composition and narrow contracts when a capability varies. A function can be enough. |
+| Design patterns | Use an adapter to translate provider formats when behavior matches. If a provider accepts a job but the caller expects a completed file, make that difference explicit. |
+| Data structures and algorithms (DSA) | Consider size, repeated work, memory and I/O. Scan a small list once. For a large import, batch lookups while preserving required order and duplicate rows. |
+| Concurrency and retries | Enforce shared limits atomically. Check competing requests, repeated intent, failure and actual side effects. |
+| UI changes | Keep visual fixes local. Derive filtered rows from one data source. Measure rendering and request costs before adding caching or remote filtering. |
+
+### How DIP limits context
+
+- Select by task and skill description. Open the matching playbook only for the work it covers.
+- For skills with playbooks, start with `CORE` and `MAP`. Read all applicable sections and revisit the map if the work changes. A client without range reads can use the full playbook.
+- UI work finishes with `CHECK`. Audits retain mandatory tracing, access checks, verification, impact assessment and reporting. Token savings never justify skipping required evidence.
+- Benchmarks and sources live in optional local appendices. Reuse unchanged guidance, link to shared contracts and report checks and gaps briefly. Actual token use depends on the client and task.
 
 ### Coordinate a full-stack feature
 
@@ -89,9 +111,7 @@ This Codex prompt works in manual mode with the three named skills installed.
 $orchestrate Build email sign-up and login. Use $create for the forms and $api-master for the backend. Reuse the session system and test the full sign-in flow.
 ```
 
-The frontend can start the forms while the backend defines the API. Once both agree on the contract, integration can begin. After substantial delegated work, the lead requests an independent read-only review and sends confirmed issues back to their owners.
-
-The lead handles small tasks directly, works sequentially when parallelism is unavailable, and discloses self-review when independent review is unavailable. If a specialist is missing or restricted, the agent follows project conventions.
+The lead agrees on the contract with its owner, assigns one writer per file and verifies the integrated flow. Small or tightly coupled work stays with the lead. Delegation requires permission. Without it the lead works sequentially. After substantial delegated work, the lead requests an independent read-only review when permitted and discloses any fallback to self-review. Missing or restricted skills are reported and project conventions apply within scope.
 
 ## Project preferences
 
@@ -104,7 +124,9 @@ The lead handles small tasks directly, works sequentially when parallelism is un
 | `false` | `true` | Coordinates substantial work when useful. You still choose specialists. |
 | `true` | `true` | Selects specialists and coordinates work when useful. |
 
-Edit either boolean in place or run `$setup` again. Missing, invalid, or ambiguous settings stay manual. You can always narrow a task with instructions like “no skills”, “use only api-master”, “no subagents”, or “review only”.
+Each flag works independently. Only one standalone setting for the key with literal `true` enables it. A missing, repeated or invalid key leaves that category manual. Missing, duplicate or malformed block boundaries leave both manual. Edit a flag in place or invoke `$setup` again.
+
+Explicit invocations work in manual mode. Task limits such as “no skills”, “use only api-master”, “no subagents” and “review only” apply throughout. Neither flag grants permissions or invokes `setup`.
 
 <details>
 <summary><strong>Example managed block and configuration commands</strong></summary>
@@ -118,14 +140,14 @@ For a project with `create`, `api-master`, and `setup` installed, the block can 
 - automatic_skill_selection: true
 - automatic_orchestration: false
 
-Honor developer limits, project scope, and client permissions. Evaluate each flag separately. Unless set once to literal `true` in an unambiguous DIP block, require explicit invocation for that category.
+Respect scope, exclusions and client permissions. Advice and review stay read-only. Enable a flag only with one standalone setting for its key, literally `true`, in one unambiguous applicable block. Otherwise require explicit invocation for that category.
 
-With automatic_skill_selection enabled, select specialists by task intent, including during orchestration. With automatic_orchestration enabled, use the coordinator for substantial work that benefits from coordination. Handle simple tasks directly. Delegation requires permission.
+`automatic_skill_selection` allows matching specialists by intent, including during orchestration. Choose one UI skill per surface. `automatic_orchestration` allows coordination for substantial work when useful. Handle small or tightly coupled tasks directly. Delegation needs permission.
 
-Load only matching, installed and permitted DIP skills by ID. Follow their instructions and required references. Keep setup manual.
+Use only installed, permitted skills. Follow required reading and checks. Setup always requires explicit invocation.
 
-- create — build new interfaces
-- api-master — implement or refactor backends and APIs
+- create — new interfaces
+- api-master — backend and API changes
 <!-- DIP:END -->
 ```
 
@@ -150,7 +172,7 @@ Explicit invocation works independently of the two preferences, subject to clien
 | Client | Example prompt | Project instructions and skill loading |
 | --- | --- | --- |
 | Codex CLI / IDE | `$setup` | [Codex](https://learn.chatgpt.com/docs/build-skills) can list the six engineering skills for matching. `setup` disables implicit invocation. [Project instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md) load from the root toward the working directory. A local `AGENTS.override.md` takes precedence over its sibling `AGENTS.md`. |
-| Claude Code | `/redesign Redesign the admin login page.` | [Claude Code](https://code.claude.com/docs/en/memory#agents-md) can read `AGENTS.md` directly from v2.1.277. By default, applicable project `CLAUDE.md` or `CLAUDE.local.md` files take precedence. If needed, import `@AGENTS.md` in an adjacent `CLAUDE.md`. [User-only skills](https://code.claude.com/docs/en/skills#override-skill-visibility-from-settings) require manual invocation. |
+| Claude Code | `/redesign Redesign the admin login page.` | Check which [project instructions](https://code.claude.com/docs/en/memory#agents-md) Claude Code loads. With the default settings, a `CLAUDE.md` or `CLAUDE.local.md` can prevent `AGENTS.md` from loading. If needed, import `@AGENTS.md` in an adjacent `CLAUDE.md`. [User-only skills](https://code.claude.com/docs/en/skills#override-skill-visibility-from-settings) require manual invocation. |
 | OpenCode V2 | `@polish Refine this login form.` | [OpenCode](https://opencode.ai/docs/instructions/) loads scoped `AGENTS.md` files. DIP keeps `opencode/autoinvoke` off to avoid unsolicited suggestions. [Loading by exact ID](https://opencode.ai/docs/skills/#loading) remains subject to the agent’s skill permissions. |
 | Cursor | `/api-master Implement passwordless authentication.` | [Nested instructions](https://cursor.com/docs/context/rules#agentsmd) can narrow project guidance. Select a skill from the [slash menu](https://cursor.com/changelog/2-4#skills). [Manual-only skills](https://cursor.com/docs/context/skills#disabling-automatic-invocation) cannot be selected automatically. |
 
@@ -160,50 +182,43 @@ Project guidance cannot grant tool access or enforce activation. Clients can sur
 
 ## Update or remove
 
-Run these [Skills CLI commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) in the project directory. Keep only the names you want to update or remove.
+Run [Skills CLI commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) in the project directory. To update, keep only the installed names you want to refresh.
 
 ```sh
 npx skills list
 npx skills update --project create redesign polish api-master endpoint-audit orchestrate setup
-npx skills remove create redesign polish api-master endpoint-audit orchestrate setup
+```
+
+To remove a skill, specify its name separately. This example removes only `polish` from the project.
+
+```sh
+npx skills remove polish
 ```
 
 For global installs, replace `--project` with `--global` on updates and add `--global` to list or remove. For a local source, update the checkout and repeat the install command.
 
-<details>
-<summary><strong>Repository layout and playbook maintenance</strong></summary>
-
-Each skill follows the [Agent Skills specification](https://agentskills.io/specification) and contains `SKILL.md` and `agents/openai.yaml`. Specialists bundle their references so a single installation is self-contained.
-
-```text
-DIP/
-├── docs/dip.jpg
-├── README.md
-└── skills/
-    ├── create/         → references/WEB_DESIGN_PLAYBOOK.md
-    ├── redesign/       → references/WEB_DESIGN_PLAYBOOK.md
-    ├── polish/         → references/WEB_DESIGN_PLAYBOOK.md
-    ├── api-master/     → references/BP.md
-    ├── endpoint-audit/ → references/SECURITY_AUDIT_PLAYBOOK.md
-    ├── orchestrate/
-    └── setup/
-```
-
-When publishing an approved design playbook revision, copy the same file bytes into `create`, `redesign`, and `polish`. Use ordinary file copies and compare SHA-256 digests before committing. The following check works in PowerShell from the repository root.
-
-```powershell
-'create', 'redesign', 'polish' | ForEach-Object {
-    Get-FileHash -Algorithm SHA256 -LiteralPath "skills/$_/references/WEB_DESIGN_PLAYBOOK.md"
-}
-```
-
-</details>
+After updating a copied installation, check the installed skill files and start a fresh session if needed. Use `$setup` to refresh the installed skill list when membership changes. Stored preferences stay unchanged unless you request an edit.
 
 <details>
-<summary><strong>Validation scope</strong></summary>
+<summary><strong>Maintenance and validation</strong></summary>
 
-All seven skills passed `skills-ref validate`, the Codex skill validator, and Claude Code’s directory validation. Skills CLI 1.11.0 discovered the local pack and installed it, individual skills, and subsets in temporary Windows projects. Installed files matched their sources byte for byte.
+Each [Agent Skill](https://agentskills.io/specification) has a `SKILL.md` and `agents/openai.yaml`. Bundled references stay inside the owning skill.
 
-Isolated Codex CLI checks covered creation, a single preference change, removal, duplicate markers, and example routing decisions under all four combinations. These were limited configuration and planning tests. Live delegation, complete engineering tasks, other clients’ activation behavior, and global installation remain untested.
+| Skills | Required playbook | Optional appendix |
+| --- | --- | --- |
+| `create`, `redesign`, `polish` | `WEB_DESIGN_PLAYBOOK.md` | `WEB_DESIGN_EVIDENCE.md` |
+| `api-master` | `BP.md` | None |
+| `endpoint-audit` | `SECURITY_AUDIT_PLAYBOOK.md` | `SECURITY_AUDIT_EVIDENCE.md` |
+| `setup`, `orchestrate` | Instructions in `SKILL.md` | None |
+
+Keep both UI reference files byte-identical across the three UI skills. Copy revised files to all three locations and run the repository checks from the root with Python 3.9 or newer.
+
+```sh
+python scripts/check_skills.py
+```
+
+The checks cover routing metadata, the setup example, reference paths, section names and matching UI files. They report the size of guidance separately from optional evidence. They do not exercise client activation or prove output quality.
+
+For behavioral review, compare the same tasks before and after changes. Include all four preference combinations, conflicting flags, review-only requests, a local UI fix, a large import and a retried operation at capacity. Check decisions and required evidence alongside context size.
 
 </details>

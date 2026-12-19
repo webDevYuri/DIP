@@ -1,28 +1,28 @@
 ---
 name: setup
-description: Configure, show, or remove DIP project preferences only when the developer explicitly invokes setup. Never select automatically for engineering tasks or missing configuration.
+description: Manage DIP project preferences on explicit setup invocation only. Never select automatically.
 metadata:
   opencode/autoinvoke: "false"
 ---
 
 # Setup
 
-Run only on explicit developer invocation of `setup`. Handle configuration directly. Never delegate, orchestrate, invoke other skills, or call yourself.
+Run only on explicit invocation of `setup`. Handle it directly. Never install skills, invoke any skill, delegate or orchestrate.
 
-## Inspect and ask
+## Inspect
 
-1. Identify the project root, instruction scope, and intended project `AGENTS.md`. Check real paths before access. Never edit home or global instructions. Clarify ambiguous scope. Require specific authorization before following unexpected or out-of-project links. Inspect applicable instructions, precedence, overrides, and imports.
-2. Check whether the client reads this file and supports skill loading and delegation. Discover installed DIP skills by client metadata or verified installation records, including hidden IDs where permitted. Distinguish missing, restricted, and unknown capabilities. If the file is ignored, explain why and offer a supported inclusion with separate consent or manual use. Keep one source of truth.
-3. Read the target if present. Recognize only one ordered pair of exact standalone markers outside examples. On incomplete, malformed, nested, duplicate, or uncertain boundaries, explain and clarify without editing. For status, report stored and effective preferences, scope, and limitations without writes.
-4. State the target path, scope, and proposed action before editing. Require explicit permission to create or modify that file. Ask for missing permission and undecided preferences together using native questions or chat. Accept answers already supplied. On refusal, change nothing.
+1. Identify the project root, intended project `AGENTS.md`, applicable instructions, imports and overrides. Check real paths before access. Never edit home or global guidance. Clarify unclear scope and require specific authorization before following unexpected or out-of-project links.
+2. Check client support and discover installed skills by metadata or verified records, including hidden IDs where permitted. Distinguish unavailable, restricted and unknown. If the file is ignored, explain manual use or how to enable inclusion separately. Never edit another file.
+3. Recognize one ordered pair of exact standalone markers outside examples. Missing block means manual. Partial, nested, reversed, duplicate or uncertain markers disable both automatic modes. Describe the problem without editing. For status or review, report stored and effective preferences, scope and limits, then stop.
 
-## Apply the requested change
+## Apply
 
-- Treat each setting independently. Preserve unspecified values from disk, including manual edits. Manual mode sets both false. Only literal `true` and `false` are valid. Missing, repeated, conflicting, or invalid settings stay manual. Offer repair instead of silently rewriting them.
-- For a new configuration, use the block below with the chosen booleans. Include only verified installed engineering skills, in the order shown. Omit missing rows, even all six. Refresh existing rows only when authorized. Settings never override client restrictions.
-- Recheck the target and resolve concurrent changes before writing. Create only the block in a new file, append it once on a separate line if absent, or patch only requested content inside the markers. Preserve unrelated bytes, encoding, and line endings. Skip identical edits. Never edit another file or client settings.
-- On explicit removal, delete only the managed block including markers. If absent, do nothing. Leave skills installed and keep the file unless deletion was explicitly requested and it contains nothing else.
-- Reread and verify the diff, marker count, preferences, and preserved surroundings. Report changes or no-op, effective behavior, and any reload or client limitations.
+- Evaluate each flag independently. Count only standalone setting rows inside the block, outside examples. Accept one literal `true` or `false` per key. A missing, repeated or invalid flag stays manual. Preserve unspecified values from disk. Offer repair instead of silently rewriting. Manual mode sets both false.
+- State target, scope and action. Require explicit permission for creation, update or removal. Ask together for missing permission and only the choices needed for this action. Accept prior answers. On refusal change nothing.
+- For a new block, substitute the chosen booleans below. Include only verified installed engineering skills in the order shown, even if none. Refresh rows only on request.
+- Recheck for concurrent changes. For a new configuration create or append the block once on a separate line. Otherwise patch only requested parts. Preserve unrelated bytes, encoding and line endings. Skip identical changes.
+- On explicit removal delete only the block including markers. If absent, do nothing. Keep skills installed and retain the file unless deletion was explicitly requested and it contains nothing else.
+- Reread and verify markers, diff, values and surroundings. Report changes or no-op, effective behavior and reload limitations.
 
 ## Managed block
 
@@ -33,17 +33,17 @@ Run only on explicit developer invocation of `setup`. Handle configuration direc
 - automatic_skill_selection: true
 - automatic_orchestration: true
 
-Honor developer limits, project scope, and client permissions. Evaluate each flag separately. Unless set once to literal `true` in an unambiguous DIP block, require explicit invocation for that category.
+Respect scope, exclusions and client permissions. Advice and review stay read-only. Enable a flag only with one standalone setting for its key, literally `true`, in one unambiguous applicable block. Otherwise require explicit invocation for that category.
 
-With automatic_skill_selection enabled, select specialists by task intent, including during orchestration. With automatic_orchestration enabled, use the coordinator for substantial work that benefits from coordination. Handle simple tasks directly. Delegation requires permission.
+`automatic_skill_selection` allows matching specialists by intent, including during orchestration. Choose one UI skill per surface. `automatic_orchestration` allows coordination for substantial work when useful. Handle small or tightly coupled tasks directly. Delegation needs permission.
 
-Load only matching, installed and permitted DIP skills by ID. Follow their instructions and required references. Keep setup manual.
+Use only installed, permitted skills. Follow required reading and checks. Setup always requires explicit invocation.
 
-- create — build new interfaces
+- create — new interfaces
 - redesign — rethink existing UI, preserving behavior
-- polish — refine details within the current design
-- api-master — implement or refactor backends and APIs
-- endpoint-audit — authorized, passive, read-only review of a named endpoint on request
-- orchestrate — coordinator for dependent tasks, integration, and review
+- polish — refine existing UI locally
+- api-master — backend and API changes
+- endpoint-audit — requested passive review of a named, authorized endpoint
+- orchestrate — coordinate substantial work and integration
 <!-- DIP:END -->
 ```

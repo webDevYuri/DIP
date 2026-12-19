@@ -1,41 +1,33 @@
 ---
 name: orchestrate
-description: Coordinate substantial engineering work across independent tasks, contracts, integration, and review. Use on explicit invocation or with DIP automatic orchestration enabled.
+description: Coordinate substantial work across tasks and contracts. Explicit invocation or DIP automatic orchestration required.
 metadata:
   opencode/autoinvoke: "false"
 ---
 
 # Orchestrate
 
-Use `orchestrate` only on explicit developer invocation or when `automatic_orchestration` is unambiguously true in the applicable DIP block and substantial work benefits from coordination. Honor developer limits on skills, scope, edits, and delegation.
+Require explicit invocation or one applicable DIP block with a single `automatic_orchestration` setting of literal `true`. Ambiguous settings stay manual. Coordinate only substantial work that benefits from it. Respect task limits and client permissions. Handle small or tightly coupled work directly. Advice and review stay read-only through every handoff. Skip implementation and fixes in those modes.
 
-## Divide the work
+## Plan and select
 
-As lead, own delivery. Inspect project instructions, architecture, existing changes and contracts. Trace the user flow and define acceptance criteria. Choose the simplest design that meets them. Identify dependencies and one owner per shared rule or state transition. Handle small or tightly coupled changes directly.
+Trace the user flow, inspect project rules and existing changes, define success and choose the simplest viable design. Identify dependencies and one owner per shared rule or transition.
 
-Only the lead delegates. Use native subagents when authorized and worthwhile. Preferences never grant permission. Default to two concurrent implementers at most, typically one frontend and one backend engineer. Add more only for substantial independent work. Without authorized parallelism, work sequentially in dependency order.
+Specialist selection is independent. Require each specialist's explicit invocation unless one applicable DIP block has a single unambiguous `automatic_skill_selection` setting of literal `true`. Match by description before reading playbooks. Respect exclusions and use only installed, permitted skills.
 
-## Select specialist skills
+- Pick one UI skill per surface. Use `create` for new UI, `redesign` for structural or identity changes, `polish` for local refinements.
+- Use `api-master` for backend changes. Reserve `endpoint-audit` for requested, passive review of a named, authorized endpoint. Preserve its read-only report and separate remediation from audit work. Keep `setup` manual and separate.
 
-Independently of how orchestration started, select specialists by intent and client metadata only when `automatic_skill_selection` is unambiguously true in the applicable DIP block. Otherwise require explicit developer invocation of each specialist. Match by description without opening playbooks.
+## Coordinate
 
-- Choose `create` for new UI, `redesign` to rethink an interface while preserving behavior, or `polish` for focused refinements.
-- Use `api-master` for backend and API changes.
-- Reserve `endpoint-audit` for authorized, passive, read-only review of a named endpoint. Report recommendations and leave remediation to a separate task.
-
-Check access per agent. Direct each owner, including yourself, to load and follow the selected skill with its required reading and checks. If unavailable or restricted, follow project conventions and claim only skills actually used.
-
-## Coordinate implementation
-
-1. Assign one writer per file, including shared schemas, configuration, and dependencies. Preserve unrelated and user changes. Pass only relevant findings, ownership, constraints, contracts, criteria, and checks. Relay applicable instructions, DIP preferences and explicit invocations if not inherited. Forbid further orchestration or delegation.
-2. Start independent tasks together. For API work, have the backend owner share the existing or agreed contract early. Build forms and states in parallel and integrate against the contract as soon as it is available. Never guess backend behavior.
-3. Reference types, schemas or source. Specify missing methods, paths, field types, optionality, statuses, responses, validation errors, session and access rules. Agree on completion, retries and partial failures when relevant. Relay changes promptly to affected owners and recheck consumers. If agents report only on completion, split assignments at the handoff.
-4. Handle independent, unassigned work while agents implement. Use brief messages for decisions, blockers, and handoffs. Avoid coordination files. Have owners run focused checks and return changed paths, evidence, and gaps.
+- Only the lead may delegate, with permission and when useful. Default to at most two concurrent implementers. Add more only for substantial independent work. Otherwise work sequentially. Preferences grant no permissions.
+- Assign one writer per file. Pass scope, relevant contracts, dependencies, checks, applicable instructions, flags and explicit selections. Prohibit further delegation. Each owner loads only the permitted guidance and required references for their work. If unavailable, disclose the gap and use project conventions within scope.
+- Run independent assignments together only when authorized. Share the agreed API contract early. Reference schemas or source, supplying missing methods, paths, fields, types, statuses, errors, access, completion, retry and partial failure semantics. Never guess behavior. Notify affected owners of changes. Split at handoffs if agents report only on completion.
+- Advance unassigned work. Exchange decisions, paths, evidence and gaps. Reference guidance by path. Avoid coordination files and redundant reads or checks. Recheck changed evidence.
 
 ## Integrate and review
 
-1. Integrate edits from isolated workspaces and inspect the combined diff in the target tree. Resolve conflicts against requirements and conventions. Coordinate shared checks to avoid duplicate runs. Exercise the end-to-end path and its most likely failure where possible. Check for conflicting rules, duplicated effects and repeated work across boundaries.
-2. After integrating substantial delegated work, assign an independent senior reviewer, preferably with fresh context. If independent review is unavailable, perform a separate self-review and disclose it.
-3. Keep review read-only. Compare the integrated code and test evidence with requirements, architecture, and applicable DIP guidance. Check correctness, maintainability, contract consistency, error paths, authentication, authorization, regressions, and coverage. Request extra checks only for material gaps. Return concise findings grounded in the implementation.
-4. Resolve disagreements using evidence. Send each confirmed issue to its owner with the location, observed problem, and expected correction. Reuse their context when possible. Integrate targeted fixes and recheck affected behavior and dependencies without restarting the review.
-5. Check delivery against the acceptance criteria. Report actual delegation and review, changes, verified behavior, gaps, and blockers. Never declare completion with unresolved blockers.
+1. For implementation, inspect the combined diff, preserve unrelated edits and resolve conflicts against requirements. Exercise the integrated flow and likely failure in authorized tests. Check for duplicate effects, repeated work and inconsistent contracts.
+2. After substantial delegated work, request independent read-only review with fresh context when permitted. If unavailable, perform and disclose a separate self-review. Check architecture, correctness, maintainability, security, access, failure paths, regressions and coverage.
+3. Resolve disagreements from evidence. For authorized implementation, return confirmed issues to their owners with location, impact and expected behavior. Recheck fixes and affected consumers.
+4. Report delivery against acceptance criteria, actual delegation and review, checks, gaps and blockers. Never claim completion with unresolved blockers.
