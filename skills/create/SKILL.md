@@ -1,13 +1,13 @@
 ---
 name: create
-description: Design and implement new UI and UX for products, pages, sections, and components. Use when the developer explicitly invokes create to build a new experience.
+description: Design and build a new interface, page, section, or component. Use only on explicit invocation or with DIP automatic skill selection enabled.
 metadata:
   opencode/autoinvoke: "false"
 ---
 
 # Create
 
-Apply this workflow only when the developer explicitly invokes `create`.
+Use `create` only if the developer invokes it or the task matches and the applicable DIP block unambiguously sets `automatic_skill_selection` to true. Honor task limits and client permissions.
 
 ## Load the design playbook
 

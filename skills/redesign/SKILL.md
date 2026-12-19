@@ -1,13 +1,13 @@
 ---
 name: redesign
-description: Rethink the structure and visual direction of an existing interface while preserving its behavior. Use when the developer explicitly invokes redesign for an existing product, page, section, or component.
+description: Rethink an existing interface’s structure, layout, or visual identity while preserving behavior. Use only on explicit invocation or with DIP automatic skill selection enabled.
 metadata:
   opencode/autoinvoke: "false"
 ---
 
 # Redesign
 
-Apply this workflow only when the developer explicitly invokes `redesign`.
+Use `redesign` only if the developer invokes it or the task matches and the applicable DIP block unambiguously sets `automatic_skill_selection` to true. Honor task limits and client permissions.
 
 ## Load the design playbook
 

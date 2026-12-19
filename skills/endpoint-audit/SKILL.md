@@ -1,13 +1,15 @@
 ---
 name: endpoint-audit
-description: Conduct a read-only security review of a named API endpoint and its relevant execution flow. Use when the developer explicitly invokes endpoint-audit for evidence-supported findings and remediation recommendations.
+description: Passively review a named, authorized endpoint and its execution flow. Use only for read-only audit requests, explicitly invoked or with DIP automatic skill selection enabled.
 metadata:
   opencode/autoinvoke: "false"
 ---
 
 # Endpoint Audit
 
-Apply this workflow only when the developer explicitly invokes `endpoint-audit` for an identified endpoint. Use passive inspection of authorized source and existing evidence throughout. Keep application files, configuration, environments, and data untouched. Return findings and remediation recommendations in the response. Treat remediation as a separate task.
+Use `endpoint-audit` only if the developer invokes it or the task matches and the applicable DIP block unambiguously sets `automatic_skill_selection` to true. Honor task limits and client permissions. Require a review request for an identified endpoint. Backend changes alone never trigger an audit.
+
+Use passive inspection of authorized source and existing evidence throughout. Keep application files, configuration, environments, and data untouched. Return findings and remediation recommendations in the response. Treat remediation as a separate task.
 
 ## Load the security playbook
 

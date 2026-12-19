@@ -1,13 +1,13 @@
 ---
 name: polish
-description: Improve specific visual and usability details in an existing interface while retaining its design direction. Use when the developer explicitly invokes polish for focused refinement.
+description: Refine spacing, typography, responsiveness, or interactions within an existing UI direction. Use only on explicit invocation or with DIP automatic skill selection enabled.
 metadata:
   opencode/autoinvoke: "false"
 ---
 
 # Polish
 
-Apply this workflow only when the developer explicitly invokes `polish`.
+Use `polish` only if the developer invokes it or the task matches and the applicable DIP block unambiguously sets `automatic_skill_selection` to true. Honor task limits and client permissions.
 
 ## Load the design playbook
 
